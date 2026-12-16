@@ -91,4 +91,14 @@ class ReadmeTest extends TestCase
         $this->assertStringContainsString('$t = null', $output);
         $this->assertStringContainsString('$items = []', $output);
     }
+
+    public function testConditionalReturnTypeRendersWhole() : void
+    {
+        $output = $this->render();
+
+        $this->assertStringContainsString(
+            ') : ($name is class-string<T> ? T : object);',
+            $output,
+        );
+    }
 }

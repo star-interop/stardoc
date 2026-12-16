@@ -430,7 +430,7 @@ class Readme
 
     protected function wrapSignature(string $signature) : string
     {
-        [$params, $return] = explode(' : ', $signature);
+        [$params, $return] = explode(' : ', $signature, 2);
 
         if (strpos($signature, '()') === false) {
             $params = str_replace("(", "(\n      ", $params);

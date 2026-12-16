@@ -52,4 +52,11 @@ interface TypeOrderInterface
         ?Thing $t = null,
         array $items = [],
     ) : void;
+
+    /**
+     * @template T of object
+     * @param class-string<T>|string $name
+     * @return ($name is class-string<T> ? T : object)
+     */
+    public function conditionalReturn(string $name) : object;
 }
